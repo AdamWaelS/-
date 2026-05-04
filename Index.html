@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>الهايص للعرايس</title>
+</head>
+
+<body style="background:black; color:white; font-family:Tahoma; text-align:center;">
+
+<div id="startScreen">
+    <h2> اخيرا حد دخل 🙂</h2>
+    <p>
+        - ده استطلاع بسيط هيساعدنا نحسن مشروع بنعمله<br>
+        - اختار أول إجابة تيجي في بالك مش لازم تفكر كتير<br>
+        - يفضل لو تبعت الرابط لصحابك يجابوا بردو<br><br>
+        جاهز؟
+    </p>
+    <button onclick="start()">ابدأ الاستطلاع</button>
+</div>
+
+<div id="game" style="display:none;">
+    <h3>أسئلة</h3>
+    <p id="q"></p>
+    <div id="a"></div>
+</div>
+
+<script>
+let i = 0;
+
+let qs = [
+"بتحب العرايس؟",
+"كان عندك عروسة وانت صغير؟",
+"بتفضل العرايس ببق؟",
+"هل تشجيع رونالدو؟",
+"هل هتهتم انك تشتري من شركة مفيهاش بشر؟",
+"بتسيب النور مغتوح وانت نايم؟",
+"عمرك سمعت صوت غريب في الشقة اللي فوقيك سنة ٢٠٢١؟",
+"هل الإعلان اللي جابك عنا كان كويس؟",
+"بتكلم نفسك أحياناً؟",
+"بتفتكر ذكريات طفولتك كويس؟",
+
+"العرايس بتنام؟",
+"هل عندك احساس ان في سبب لتسمية العرايس بالاسم ده؟",
+"ممكن مصنوعة منهم؟",
+"هل العرايس بتنام؟",
+
+"هل جربت احساس ان جلدك يتسلخ؟",
+
+"حاسس بالأمان؟",
+"ممكن متبصش وراك الخمس دقايق الجايين؟",
+"هل تعتقد ان غالبية الناس بتحب العرايس؟",
+
+"هل راضي عن الاستطلاع؟"
+];
+
+function start(){
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    loadQ();
+}
+
+function loadQ(){
+    if(i < qs.length){
+
+        document.getElementById("q").innerText = qs[i];
+        let div = document.getElementById("a");
+        div.innerHTML = "";
+
+        // السؤال اللي بيظهر ثانية واحدة
+        if(qs[i] === "هل جربت احساس ان جلدك يتسلخ؟"){
+            setTimeout(()=>{
+                i++;
+                loadQ();
+            },1000);
+            return;
+        }
+
+        // السؤال الأخير (كل الإجابات آه)
+        if(qs[i] === "هل راضي عن الاستطلاع؟"){
+            for(let j=0;j<4;j++){
+                let b = document.createElement("button");
+                b.innerText = "آه";
+                b.onclick = next;
+                div.appendChild(b);
+            }
+            return;
+        }
+
+        let opts = ["آه","لا","مش عارف","يمكن"];
+
+        opts.forEach(o=>{
+            let b = document.createElement("button");
+            b.innerText = o;
+            b.onclick = next;
+            div.appendChild(b);
+        });
+
+    } else {
+        end();
+    }
+}
+
+function next(){
+    i++;
+    loadQ();
+}
+
+function end(){
+    document.body.innerHTML = "<h2>شكراً لمشاركتك 🙂</h2><p>هنبعتلك حد.</p>";
+}
+
+</script>
+
+</body>
+</html>
